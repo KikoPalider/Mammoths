@@ -2,20 +2,23 @@
 
 ## Účel
 
-Vytvorí mapu sveta z obrázka: premení obrázok `americas.png` na rozmiestnenie pevniny a oceánu na mriežke `World`. Umožňuje meniť mapu výmenou súboru.
+Vytvorí mapu sveta: premení obrázok `americas.png` alebo textový súbor `.map` (mapu z editora) na rozmiestnenie pevniny a oceánu na mriežke `World`. Umožňuje meniť mapu výmenou súboru.
 
 ## Miesto v architektúre
 
-Vytvára sa a volá v `Simulation.setup()`. Číta resource z classpath, mení bunky `World`.
+Vytvára sa a volá v `Simulation.setup()`. Obrázok číta z classpath, textovú mapu — z disku cez `LandMap`. Mení bunky `World`.
 
 ## Stav
 
 | Pole | Význam |
 |---|---|
 | `LAND_THRESHOLD` | Prah priehľadnosti, `world.map.landThreshold` (0.5) |
-| `resource` | Cesta k resource s obrázkom |
+| `resource` | Cesta k resource s obrázkom (alebo `null`, ak je zdrojom súbor) |
+| `file` | Cesta k súboru `.map` (alebo `null`, ak je zdrojom obrázok) |
 
-## Ako sa určuje pevnina
+Zdroj sa zadáva konštruktorom: `MapLoader(String resource)` pre obrázok, `MapLoader(Path file)` pre textovú mapu.
+
+## Ako sa určuje pevnina (obrázok)
 
 Obrázok sa na mriežku škáluje implicitne: každej bunke zodpovedá obdĺžnikový blok pixelov. Pre blok sa počíta **priemerná nepriehľadnosť** (alfa kanál každého pixela, normalizovaný na 0..1). Ak nie je menšia ako `LAND_THRESHOLD`, bunka sa stane `LAND`.
 
@@ -24,6 +27,14 @@ Nepriehľadné pixely sa považujú za pevninu, priehľadné za oceán.
 ## Metódy
 
 ### `loadInto(world)`
+
+Vyberie zdroj: pre súbor volá `loadText`, inak `loadImage`.
+
+### `loadText(world)` (private)
+
+Prečíta súbor cez `LandMap.read` s veľkosťou sveta a aplikuje pevninu (`LandMap.applyTo`). Formát mapy je popísaný v [LandMap](LandMap.md). Ak sa súbor nedá prečítať alebo nezodpovedá veľkosťou, vyhodí `IllegalStateException` s cestou a príčinou.
+
+### `loadImage(world)` (private)
 
 **Čo robí.** Pre každú bunku `(x, y)`:
 
@@ -47,4 +58,5 @@ Priemerná hodnota `(argb >>> 24) / 255.0` cez blok. Vracia číslo od 0 do 1.
 ## Obmedzenia
 
 - Ak je obrázok uložený bez alfa kanála, všetky pixely sú nepriehľadné a celý svet sa stane pevninou.
-- Metóda nekontroluje, či je na mape pevnina: prázdna mapa vedie k chybe neskôr, pri rozmiestňovaní tvorov (`World.randomLandCell`).
+- Metóda nekontroluje, či je na mape pevnina: prázdna mapa vedie k chybe neskôr, pri rozmiestňovaní tvorov (`World.randomLandCell`). Mapy z knižnice sa kontrolujú vopred v `Simulation.useMap`.
+- Textová mapa musí mať veľkosť sveta; na rozdiel od obrázka sa neškáluje.

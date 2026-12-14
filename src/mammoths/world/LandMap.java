@@ -161,11 +161,11 @@ public class LandMap {
         char comment = LandType.COMMENTS.name;
         StringBuilder sb = new StringBuilder();
         sb.append(comment).append(" Mammoths map ").append(this.width).append('x').append(this.height).append('\n');
-        sb.append(comment).append(' ').append(LandType.LEND.name).append(" = land, ").append(LandType.OCEAN.name)
+        sb.append(comment).append(' ').append(LandType.LAND.name).append(" = land, ").append(LandType.OCEAN.name)
                 .append(" = ocean, first line is the north\n");
         sb.append(comment).append(" DON`T EDIT BY HAND. ONLY FOR PROGRAM LandMap.java\n");
         for (int y = this.height - 1; y >= 0; y--) {
-            for (int x = 0; x < this.width; x++) {sb.append(this.land[x][y] ? LandType.LEND.name : LandType.OCEAN.name);}
+            for (int x = 0; x < this.width; x++) {sb.append(this.land[x][y] ? LandType.LAND.name : LandType.OCEAN.name);}
             sb.append('\n');
         }
         return sb.toString();
@@ -194,10 +194,10 @@ public class LandMap {
             int y = height - 1 - row; // first row is the north
             for (int x = 0; x < width; x++) {
                 char c = line.charAt(x);
-                if (c != LandType.LEND.name && c != LandType.OCEAN.name) {
+                if (c != LandType.LAND.name && c != LandType.OCEAN.name) {
                     throw new IllegalArgumentException("row " + (row + 1) + ": unknown character '" + c + "'");
                 }
-                map.land[x][y] = c == LandType.LEND.name;
+                map.land[x][y] = c == LandType.LAND.name;
             }
         }
         return map;

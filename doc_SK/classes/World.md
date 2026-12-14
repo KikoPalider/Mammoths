@@ -47,8 +47,9 @@ Svet nie je zacyklený: vybočenie za hranicu sa považuje za neexistenciu bunky
 
 ### Výber náhodnej pevniny
 
-- `randomLandCell(maxX)` — zozbiera všetky bunky typu `LAND` so stĺpcami `x <= maxX` a vyberie jednu náhodne. Bunky `DEGRADED_LAND` sa nevyberajú. Ak žiadne vhodné nie sú, vyhodí `IllegalStateException` so správou o mape.
-- `randomLandCell()` — to isté bez obmedzenia na `x`.
+- `randomLandCell()` — zozbiera všetky bunky typu `LAND` a vyberie jednu náhodne. Bunky `DEGRADED_LAND` sa nevyberajú. Ak pevnina neexistuje, vyhodí `IllegalStateException` so správou o mape.
+
+Rozmiestnenie ľudí sa touto metódou už nevykonáva: bunky sa berú z kruhu objavenia (`SpawnArea.landCells`).
 
 Zoznam sa zostavuje nanovo pri každom volaní, takže rozmiestnenie 900 mamutov prejde mriežku 900-krát. Pre veľkosť 97×97 je to prijateľné.
 

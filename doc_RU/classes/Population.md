@@ -20,7 +20,6 @@
 | `mammothsKilledByHumans` | Накопленное число мамонтов, убитых людьми |
 | `mammothsKilledByClimateChange` | Накопленное число мамонтов, погибших на деградированной земле |
 | `MAMMOTH_START_AGE`, `HUMAN_START_AGE` | Верхняя граница случайного начального возраста (`*.startAgeMonths`) |
-| `HUMAN_START_MAX_X` | Людям разрешена только суша с `x <=` этого значения (`human.startMaxX`) |
 | `HUMAN_HEADING_SPREAD` | Разброс начального направления людей |
 
 ## Методы
@@ -37,9 +36,9 @@
 
 Для каждого из `count` мамонтов выбирает случайную клетку `LAND`, случайное направление `0..359` и случайный возраст `0 .. startAge-1`.
 
-#### `spawnHumans(count)`
+#### `spawnHumans(count, area)`
 
-Аналогично, но клетка только с `x <= HUMAN_START_MAX_X` (запад карты), направление `-spread/2 + random(spread)` (около 0°, то есть на север; формула повторяет NetLogo `-5 + random 10`), возраст `0 .. startAge-1`.
+Аналогично, но клетка выбирается случайно из суши, покрытой кругом `area` (`SpawnArea.landCells`). Вода внутри круга пропускается. Если круг не покрывает сушу, бросает `IllegalStateException`. Направление `-spread/2 + random(spread)` (около 0°, то есть на север; формула повторяет NetLogo `-5 + random 10`), возраст `0 .. startAge-1`.
 
 ### Ход тика
 
