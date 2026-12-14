@@ -20,7 +20,6 @@ Spravuje všetky tvory sveta: drží ich zoznam, rozmiestňuje ich na začiatku,
 | `mammothsKilledByHumans` | Kumulatívny počet mamutov zabitých ľuďmi |
 | `mammothsKilledByClimateChange` | Kumulatívny počet mamutov, čo zahynuli na degradovanej zemi |
 | `MAMMOTH_START_AGE`, `HUMAN_START_AGE` | Horná hranica náhodného počiatočného veku (`*.startAgeMonths`) |
-| `HUMAN_START_MAX_X` | Ľudia smú začať len na pevnine s `x <=` tejto hodnoty (`human.startMaxX`) |
 | `HUMAN_HEADING_SPREAD` | Rozptyl počiatočného smeru ľudí |
 
 ## Metódy
@@ -37,9 +36,9 @@ Pridá tvora do spoločného zoznamu a do bunky sveta. Používa sa pri rozmiest
 
 Pre každého z `count` mamutov vyberie náhodnú bunku `LAND`, náhodný smer `0..359` a náhodný vek `0 .. startAge-1`.
 
-#### `spawnHumans(count)`
+#### `spawnHumans(count, area)`
 
-Podobne, ale bunka len s `x <= HUMAN_START_MAX_X` (západ mapy), smer `-spread/2 + random(spread)` (okolo 0°, teda na sever; vzorec zodpovedá NetLogo `-5 + random 10`), vek `0 .. startAge-1`.
+Podobne, ale bunka sa vyberá náhodne z pevniny pokrytej kruhom `area` (`SpawnArea.landCells`). Voda vnútri kruhu sa preskakuje. Ak kruh nepokrýva pevninu, vyhodí `IllegalStateException`. Smer `-spread/2 + random(spread)` (okolo 0°, teda na sever; vzorec zodpovedá NetLogo `-5 + random 10`), vek `0 .. startAge-1`.
 
 ### Ťah tiku
 

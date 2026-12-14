@@ -1,7 +1,7 @@
 package mammoths.world;
 
 public enum LandType {
-    LEND('X'),
+    LAND('X'),
     OCEAN('.'),
     COMMENTS('#');
     public final char name;
